@@ -5,7 +5,10 @@ vim.opt.softtabstop = 2
 
 -- Plugin Manager (vim-plug setup)
 vim.cmd [[
-  call plug#begin('~/.config/nvim/plugged')
+  call plug#begin()
+
+  " Copilot
+  Plug 'github/copilot.vim'
 
   " LSP Configuration
   Plug 'neovim/nvim-lspconfig'
