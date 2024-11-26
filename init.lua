@@ -7,6 +7,9 @@ vim.opt.softtabstop = 2
 vim.cmd [[
   call plug#begin()
 
+  " Sensible settings
+  Plug 'tpope/vim-sensible'
+
   " Copilot
   Plug 'github/copilot.vim'
 
