@@ -13,6 +13,9 @@ vim.cmd [[
   " Syntax Highlighting
   Plug 'nvim-treesitter/nvim-treesitter'
 
+  " Color theme
+  Plug 'morhetz/gruvbox'
+
   " Copilot
   Plug 'github/copilot.vim'
 
@@ -42,6 +45,11 @@ vim.cmd [[
   Plug 'nvim-telescope/telescope.nvim'
 
   call plug#end()
+]]
+
+-- Color Theme
+vim.cmd [[
+  colorscheme gruvbox
 ]]
 
 -- Treesitter Configuration
