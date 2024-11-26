@@ -32,7 +32,7 @@ vim.cmd [[
   Plug 'nvim-lualine/lualine.nvim'
 
   " Fuzzy Finder
-  Plug 'nvim-telescope/telescope.nvim'
+  " Plug 'nvim-telescope/telescope.nvim'
 
   call plug#end()
 ]]
@@ -88,9 +88,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 -- Telescope Configuration
-require('telescope').setup{}
-vim.api.nvim_set_keymap('n', '<leader>f', ':Telescope find_files<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>g', ':Telescope live_grep<CR>', { noremap = true, silent = true })
+-- require('telescope').setup{}
+-- vim.api.nvim_set_keymap('n', '<leader>f', ':Telescope find_files<CR>', { noremap = true, silent = true })
+-- vim.api.nvim_set_keymap('n', '<leader>g', ':Telescope live_grep<CR>', { noremap = true, silent = true })
 
 -- Lualine Statusline
 require('lualine').setup{
