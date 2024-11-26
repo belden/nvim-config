@@ -1,6 +1,0 @@
-call plug#begin()
-
-Plug 'github/copilot.vim'
-Plug 'neovim/nvim-lspconfig'
-
-call plug#end()
