@@ -10,6 +10,9 @@ vim.cmd [[
   " Sensible settings
   Plug 'tpope/vim-sensible'
 
+  " Syntax Highlighting
+  Plug 'nvim-treesitter/nvim-treesitter'
+
   " Copilot
   Plug 'github/copilot.vim'
 
@@ -40,6 +43,15 @@ vim.cmd [[
 
   call plug#end()
 ]]
+
+-- Treesitter Configuration
+require'nvim-treesitter.configs'.setup {
+  ensure_installed = { " go" }, -- ensure Go is installed
+  highlight = {
+		enable = true, -- enable treesitter highlighting
+		additional_vim_regex_highlighting = false, -- disable vim regex highlighting
+  },
+}
 
 -- LSP Configuration
 local lspconfig = require'lspconfig'
