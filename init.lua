@@ -1,35 +1,95 @@
--- set options I like
+--- set options I like
 vim.opt.number = true
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 2
 
--- initialize plugins
+-- Plugin Manager (vim-plug setup)
 vim.cmd [[
-  call plug#begin()
-  Plug 'github/copilot.vim'
+  call plug#begin('~/.config/nvim/plugged')
+
+  " LSP Configuration
   Plug 'neovim/nvim-lspconfig'
+
+  " Autocompletion
+  Plug 'hrsh7th/nvim-cmp'
+  Plug 'hrsh7th/cmp-nvim-lsp'
+  Plug 'L3MON4D3/LuaSnip'
+
+  " Debugging
+  Plug 'mfussenegger/nvim-dap'
+  Plug 'leoluz/nvim-dap-go'
+
+  " File Explorer
+  Plug 'nvim-tree/nvim-tree.lua'
+
+  " Testing
+  Plug 'vim-test/vim-test'
+
+  " Statusline
+  Plug 'nvim-lualine/lualine.nvim'
+
+  " Fuzzy Finder
+  Plug 'nvim-telescope/telescope.nvim'
+
   call plug#end()
 ]]
 
--- set up the lsp server
+-- LSP Configuration
 local lspconfig = require'lspconfig'
 
--- set up the gopls server
-lspconfig.gopls.setup{}
+lspconfig.gopls.setup{
+  on_attach = function(client, bufnr)
+    local opts = { noremap = true, silent = true }
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gr', '<Cmd>lua vim.lsp.buf.references()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<Cmd>lua vim.lsp.buf.hover()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
+  end
+}
 
--- Automatically start gopls for all .go files
--- default keybindings:
---
---     C-]  => Jump to definition
---     C-o  => Jump back
---     C-i  => Jump forward
---     K    => Hover
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "go",
-	callback = function()
-		vim.lsp.start_client({
-			cmd = { "gopls" },
-			root_dir = lspconfig.util.root_pattern("go.mod"),
-		})
-	end,
+-- Autocompletion
+local cmp = require'cmp'
+
+cmp.setup({
+  mapping = {
+    ['<C-Space>'] = cmp.mapping.complete(),
+    ['<CR>'] = cmp.mapping.confirm({ select = true }),
+  },
+  sources = {
+    { name = 'nvim_lsp' },
+  },
 })
+
+-- Debugging with nvim-dap and nvim-dap-go
+require('dap-go').setup()
+vim.keymap.set('n', '<F5>', require('dap').continue)
+vim.keymap.set('n', '<F10>', require('dap').step_over)
+vim.keymap.set('n', '<F11>', require('dap').step_into)
+vim.keymap.set('n', '<F12>', require('dap').step_out)
+
+-- Testing with vim-test
+vim.cmd [[
+  let test#strategy = 'neovim'
+  nnoremap <leader>t :TestNearest<CR>
+  nnoremap <leader>T :TestFile<CR>
+  nnoremap <leader>a :TestSuite<CR>
+  nnoremap <leader>l :TestLast<CR>
+]]
+
+-- Autoformat on save for Go files
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.go",
+  callback = function()
+    vim.lsp.buf.format()
+  end
+})
+
+-- Telescope Configuration
+require('telescope').setup{}
+vim.api.nvim_set_keymap('n', '<leader>f', ':Telescope find_files<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>g', ':Telescope live_grep<CR>', { noremap = true, silent = true })
+
+-- Lualine Statusline
+require('lualine').setup{
+  options = { theme = 'gruvbox' }
+}
