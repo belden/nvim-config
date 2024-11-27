@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+nvim -c ':PlugInstall' -c ':qa!' # install plugins
+nvim -c ':TSInstall go' -c ':qa!' # install treesitter parser for go
