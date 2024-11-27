@@ -22,6 +22,10 @@ vim.cmd [[
   " LSP Configuration
   Plug 'neovim/nvim-lspconfig'
 
+  " Git integration
+  Plug 'NeogitOrg/neogit' "this is a full-featured git client for nvim; run `:Neogit` to open
+  Plug 'sindrets/diffview.nvim' "optional diff integration for neogit
+
   " Autocompletion
   Plug 'hrsh7th/nvim-cmp'
   Plug 'hrsh7th/cmp-nvim-lsp'
@@ -41,8 +45,10 @@ vim.cmd [[
   Plug 'nvim-lualine/lualine.nvim'
 
   " Fuzzy Finder
-  Plug 'nvim-lua/plenary.nvim' "Required for telescope
   Plug 'nvim-telescope/telescope.nvim'
+
+  " Dependencies
+  Plug 'nvim-lua/plenary.nvim' "Required for Telescope and Neogit
 
   call plug#end()
 ]]
@@ -86,6 +92,9 @@ cmp.setup({
     { name = 'nvim_lsp' },
   },
 })
+
+-- Git Integration
+require('neogit').setup({})
 
 -- Debugging with nvim-dap and nvim-dap-go
 require('dap-go').setup()
