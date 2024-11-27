@@ -25,6 +25,7 @@ vim.cmd [[
   " Git integration
   Plug 'NeogitOrg/neogit' "this is a full-featured git client for nvim; run `:Neogit` to open
   Plug 'sindrets/diffview.nvim' "optional diff integration for neogit
+  Plug 'lewis6991/gitsigns.nvim' "optional git signs in the sign column
 
   " Autocompletion
   Plug 'hrsh7th/nvim-cmp'
@@ -95,6 +96,7 @@ cmp.setup({
 
 -- Git Integration
 require('neogit').setup({})
+require('gitsigns').setup({})
 
 -- Debugging with nvim-dap and nvim-dap-go
 require('dap-go').setup()
