@@ -137,6 +137,9 @@ vim.cmd [[
   " Toggle a breakpoint with `\ b b`
   nnoremap <silent> <leader>bb :lua belden["dap"].toggle_breakpoint()<CR>
 
+  " Clear all breakpoints with `\ b D`
+  nnoremap <silent> <leader>bD :lua belden["dap"].clear_breakpoints()<CR>
+
   " Show the DAP UI with `\ d u`
   nnoremap <silent> <leader>du :lua belden["dapui"].toggle()<CR>
 
@@ -164,8 +167,8 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- Telescope Configuration
 require('telescope').setup{}
-vim.api.nvim_set_keymap('n', '<leader>f', ':Telescope find_files<CR>', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<leader>g', ':Telescope live_grep<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>ff', ':Telescope find_files<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<leader>gg', ':Telescope live_grep<CR>', { noremap = true, silent = true })
 
 -- Lualine Statusline
 require('lualine').setup{
