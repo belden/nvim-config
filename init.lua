@@ -110,10 +110,11 @@ vim.keymap.set('n', '<F12>', require('dap').step_out)
 -- Testing with vim-test
 vim.cmd [[
   let test#strategy = 'neovim'
-  nnoremap <leader>t :TestNearest<CR>
-  nnoremap <leader>T :TestFile<CR>
-  nnoremap <leader>a :TestSuite<CR>
-  nnoremap <leader>l :TestLast<CR>
+  let test#go#runner = 'gotest'
+  nnoremap <leader>tn :TestNearest<CR>
+  nnoremap <leader>tf :TestFile<CR>
+  nnoremap <leader>tA :TestSuite<CR>
+  nnoremap <leader>tl :TestLast<CR>
 ]]
 
 -- Autoformat on save for Go files
