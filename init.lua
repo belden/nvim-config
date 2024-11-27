@@ -70,7 +70,6 @@ require'nvim-treesitter.configs'.setup {
 
 -- LSP Configuration
 local lspconfig = require'lspconfig'
-
 lspconfig.gopls.setup{
   on_attach = function(client, bufnr)
     local opts = { noremap = true, silent = true }
@@ -95,8 +94,11 @@ cmp.setup({
 })
 
 -- Git Integration
-require('neogit').setup({})
 require('gitsigns').setup({})
+require('neogit').setup({})
+vim.cmd [[
+  nnoremap <leader>gs :Neogit<CR>
+]]
 
 -- Debugging with nvim-dap and nvim-dap-go
 require('dap-go').setup()
