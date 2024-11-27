@@ -35,6 +35,8 @@ vim.cmd [[
   " Debugging
   Plug 'mfussenegger/nvim-dap'
   Plug 'leoluz/nvim-dap-go'
+  Plug 'nvim-neotest/nvim-nio'
+  Plug 'rcarriga/nvim-dap-ui'
 
   " File Explorer
   Plug 'nvim-tree/nvim-tree.lua'
@@ -101,11 +103,46 @@ vim.cmd [[
 ]]
 
 -- Debugging with nvim-dap and nvim-dap-go
-require('dap-go').setup()
-vim.keymap.set('n', '<F5>', require('dap').continue)
-vim.keymap.set('n', '<F10>', require('dap').step_over)
-vim.keymap.set('n', '<F11>', require('dap').step_into)
-vim.keymap.set('n', '<F12>', require('dap').step_out)
+--    rather than having a bunch of `:lua require('foo').function()` bindings, we
+--    stuff these all into a global object whose name is not likely to be used by
+--    some other library. My name is pretty unique, so let's just use that.
+belden = {
+  dap = require('dap'),
+  dapgo = require('dap-go'),
+  dapui = require('dapui'),
+}
+for _, v in pairs(belden) do
+  if v.setup then
+    v.setup()
+  end
+end
+
+vim.cmd [[
+  " F5 continues, F10 steps over, F11 steps into, F12 steps out
+  nnoremap <silent> <F5> :lua belden["dap"].continue()<CR>
+  nnoremap <silent> <F10> :lua belden["dap"].step_over()<CR>
+  nnoremap <silent> <F11> :lua belden["dap"].step_into()<CR>
+  nnoremap <silent> <F12> :lua belden["dap"].step_out()<CR>
+
+  " F9 starts a debugging session. A session is useless without a breakpoint, so we set one on the current line.
+  " We open the DAP UI first, and then use :DapNew to start the session. The user has to interact with :DapNew
+  " before the session can start.
+  nnoremap <silent> <F9> :lua belden["dap"].set_breakpoint()<CR>:lua belden["dapui"].open()<CR>:DapNew<CR>
+
+  " Not sure whether this is an Ubuntu thing, but <Shift-F5> is spelled <F21>
+  " The intent here is to do the opposite of <F9>. Unfortunately I can't figure out how to clear the breakpoint
+  " iff it was set by F9, so we just leave it in place.
+  nnoremap <silent> <F21> :DapDisconnect<CR>:lua belden["dapui"].close()<CR>
+
+  " Toggle a breakpoint with `\ b b`
+  nnoremap <silent> <leader>bb :lua belden["dap"].toggle_breakpoint()<CR>
+
+  " Show the DAP UI with `\ d u`
+  nnoremap <silent> <leader>du :lua belden["dapui"].toggle()<CR>
+
+  " Disconnect from the current session with `\ d q`
+  nnoremap <silent> <leader>dq :DapDisconnect<CR>:lua belden["dapui"].close()<CR>
+]]
 
 -- Testing with vim-test
 vim.cmd [[
