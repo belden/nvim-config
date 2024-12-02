@@ -14,7 +14,7 @@ vim.cmd [[
   Plug 'nvim-treesitter/nvim-treesitter'
 
   " Color theme
-  Plug 'morhetz/gruvbox'
+  Plug 'folke/tokyonight.nvim'
 
   " Copilot
   Plug 'github/copilot.vim'
@@ -58,7 +58,7 @@ vim.cmd [[
 
 -- Color Theme
 vim.cmd [[
-  colorscheme gruvbox
+  colorscheme tokyonight
 ]]
 
 -- Treesitter Configuration
@@ -172,5 +172,5 @@ vim.api.nvim_set_keymap('n', '<leader>gg', ':Telescope live_grep<CR>', { noremap
 
 -- Lualine Statusline
 require('lualine').setup{
-  options = { theme = 'gruvbox' }
+  options = { theme = 'tokyonight' }
 }
