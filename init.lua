@@ -35,7 +35,6 @@ vim.cmd [[
   " Debugging
   Plug 'mfussenegger/nvim-dap'
   Plug 'leoluz/nvim-dap-go'
-  Plug 'nvim-neotest/nvim-nio'
   Plug 'rcarriga/nvim-dap-ui'
 
   " File Explorer
@@ -43,6 +42,7 @@ vim.cmd [[
 
   " Testing
   Plug 'vim-test/vim-test'
+  Plug 'nvim-neotest/nvim-nio'
 
   " Statusline
   Plug 'nvim-lualine/lualine.nvim'
