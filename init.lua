@@ -14,7 +14,7 @@ vim.cmd [[
   Plug 'nvim-treesitter/nvim-treesitter'
 
   " Color theme
-  Plug 'folke/tokyonight.nvim'
+  Plug 'AlexvZyl/nordic.nvim', { 'branch': 'main' }
 
   " Copilot
   Plug 'github/copilot.vim'
@@ -58,7 +58,7 @@ vim.cmd [[
 
 -- Color Theme
 vim.cmd [[
-  colorscheme tokyonight
+  colorscheme nordic
 ]]
 
 -- Treesitter Configuration
@@ -172,5 +172,5 @@ vim.api.nvim_set_keymap('n', '<leader>gg', ':Telescope live_grep<CR>', { noremap
 
 -- Lualine Statusline
 require('lualine').setup{
-  options = { theme = 'tokyonight' }
+  options = { theme = 'nordic' }
 }
