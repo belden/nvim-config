@@ -72,6 +72,7 @@ require'nvim-treesitter.configs'.setup {
 
 -- LSP Configuration
 local lspconfig = require'lspconfig'
+-- Configure lspconfig for Go
 lspconfig.gopls.setup{
   on_attach = function(client, bufnr)
     local opts = { noremap = true, silent = true }
@@ -80,6 +81,17 @@ lspconfig.gopls.setup{
     vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<Cmd>lua vim.lsp.buf.hover()<CR>', opts)
     vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
   end
+}
+-- Configure lspconfig to use clangd for C/C++
+lspconfig.clangd.setup{
+  on_attach = function(client, bufnr)
+    local opts = { noremap = true, silent = true }
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gr', '<Cmd>lua vim.lsp.buf.references()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<Cmd>lua vim.lsp.buf.hover()<CR>', opts)
+    vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>rn', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
+  end,
+  capabilities = require('cmp_nvim_lsp').default_capabilities(),
 }
 
 -- Autocompletion

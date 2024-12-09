@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
 
+has_clangd() {
+  if which clangd > /dev/null 2>&1; then
+    return 0
+  else
+    return 1
+  fi
+}
+
+platform=$(uname -s)
+case "$platform" in
+  Linux|Darwin) if ! has_clangd; then brew install llvm; fi;;
+  *) echo "$platform unrecognized, can't set up C language server";;
+esac
+
 nvim -c ':PlugInstall' -c ':qa!' # install plugins
 nvim -c ':TSInstall go' -c ':qa!' # install treesitter parser for go
