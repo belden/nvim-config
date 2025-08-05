@@ -61,6 +61,11 @@ vim.cmd [[
   colorscheme nordic
 ]]
 
+-- Override visual selection highlight to use blue background
+vim.cmd [[
+  highlight Visual guibg=#4C7BB0 ctermbg=4
+]]
+
 -- Treesitter Configuration
 require'nvim-treesitter.configs'.setup {
   ensure_installed = { " go" }, -- ensure Go is installed
